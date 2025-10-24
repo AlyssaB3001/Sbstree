@@ -4,6 +4,7 @@ from typing import Optional, Iterable, List, Tuple, Any
 
 class Node:
     __slots__ = ("key", "left", "right")
+
     def __init__(self, key: Any):
         self.key = key
         self.left: Optional[Node] = None
@@ -12,12 +13,12 @@ class Node:
 class BST:
     def __init__(self, values: Optional[Iterable[Any]] = None):
         self.root: Optional[Node] = None
-        self.comparisons: int = 0 # for instrumentation
+        self.comparisons: int = 0  # for instrumentation
         if values:
             for v in values:
                 self.insert(v)
 
-# ---- REQUIRED METHODS TO IMPLEMENT ----
+    # ---- REQUIRED METHODS TO IMPLEMENT ----
     def insert(self, key: Any) -> None:
         def _insert(node: Optional[Node], key: Any) -> Node:
             if node is None:
@@ -30,7 +31,8 @@ class BST:
             # equal: do nothing (ignore duplicates)
             return node
         self.root = _insert(self.root, key)
-    
+
+
     def search(self, key: Any) -> bool:
         node = self.root
         while node:
@@ -42,7 +44,8 @@ class BST:
             else:
                 node = node.right
         return False
-    
+
+
     def inorder(self) -> list:
         out = []
         def _in(n: Optional[Node]):
@@ -85,7 +88,8 @@ class BST:
             if n.left: q.append(n.left)
             if n.right: q.append(n.right)
         return out
-    
+
+
     def min(self) -> Optional[Any]:
         n = self.root
         if not n: return None
@@ -102,7 +106,7 @@ class BST:
             n = n.right
         return n.key
 
-    
+
     def delete(self, key: Any) -> bool:
         deleted = False
 
@@ -142,9 +146,9 @@ class BST:
 
         self.root = _delete(self.root, key)
         if not deleted:
-            print(f"{key} not found.")
+            print(f"Value {key} not found.")
         return deleted
-
+    
     def is_valid_bst(self) -> bool:
         def _check(n: Optional[Node], low, high) -> bool:
             if not n: return True
@@ -152,3 +156,5 @@ class BST:
                 return False
             return _check(n.left, low, n.key) and _check(n.right, n.key, high)
         return _check(self.root, None, None)
+
+

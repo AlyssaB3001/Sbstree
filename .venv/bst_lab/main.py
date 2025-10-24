@@ -11,12 +11,28 @@ def show_valid(name: str, t: BST) -> None:
     print("  inorder:", t.inorder())
     assert ok, f"{name} should be valid"
 
+
 tree = BST([10, 5, 15, 2, 7, 18])
 print("Search 7:", tree.search(7))    # True
 print("Search 99:", tree.search(99))  # False
 print("Comparisons so far:", tree.comparisons)
 
+print("\nInorder Traversal:", tree.inorder())
+print("\nPreorder Traversal:", tree.preorder())
+print("\nPostorder Traversal:", tree.postorder())
+print("\nLevelorder Traversal:", tree.level_order())
 
+print("\n\nMinimum value:", tree.min())
+print("\nMaximum value:", tree.max())
+
+print("\n\nDeleting values 5, 18, 15, 13")
+tree.delete(5)
+tree.delete(18)
+tree.delete(15)
+tree.delete(13)
+print("\nInorder Traversal:", tree.inorder())
+
+print("\n")
 
 print("----------------------------------------------------")
 #Case A: standard valid BST
@@ -92,7 +108,3 @@ skewed_tree = BST(keys)  # sorted insert -> skewed
 skewed_tree.comparisons = 0
 skewed_tree.search(777)
 print("Skewed comparisons:", skewed_tree.comparisons)
-
-
-
-
